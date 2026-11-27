@@ -14,7 +14,7 @@
 | First cloud batch | OBSERVED | Eight actual IN_CLOUD responses, eight INVALID_OUTPUT because responses used Markdown fences; retained in first-live-batch evidence |
 | Structured cloud batch | OBSERVED | Eight valid JSON responses, five exact-rubric PASS, three FAIL solely for extra citation IDs; all eight status/action pairs matched |
 | On-device initialization | BLOCKED | Local LanguageModel API unavailable (AI/api-not-enabled); generationStarted false, source UNKNOWN |
-| On-device generation | NOT VERIFIED | API exposed; English text availability is unavailable after flag enable/relaunch; root cause pending Broker State |
+| On-device generation | NOT VERIFIED | API exposed; English text availability is unavailable after flag enable/relaunch; Broker State reports insufficient install storage and ServiceCrash capability classification |
 | Source authenticity | LIMITED | SDK metadata and unsigned client records; no independent attestation |
 | Demo video | NOT RECORDED | Shot list prepared; genuine device run required before hybrid recording |
 | Devpost | DRAFT, NOT SUBMITTED | Final video, on-device evidence and final review remain |
@@ -43,3 +43,15 @@ The user enabled the flag and relaunched Chrome; the deployed app still failed b
 Firebase's Chrome adapter defaults to English text plus image inputs. TraceGlass only sends English text, so its createOptions now explicitly request English text input/output. A no-inference readiness control compares text-only availability with text-plus-image availability and distinguishes a missing API from an exposed API reporting unavailable. It does not claim to identify the underlying hardware/policy cause. Source: https://github.com/firebase/firebase-js-sdk/blob/main/packages/ai/src/methods/chrome-adapter.ts
 
 The compatibility change passed CI: 35 tests, configured build/deploy, and zero known dependency vulnerabilities. A live readiness check confirmed secureContext true, apiPresent true, textAvailability unavailable and textAndImageAvailability unavailable. The multimodal default was unnecessary but was not the remaining blocker. See [raw readiness observation](evidence/2026-11-27-device-readiness.json). A successful device generation is still required.
+
+## Broker State supplied by the submitter — 27 November 2026
+
+This is a user-supplied diagnostic report, not a direct browser-tool observation. Personal filesystem paths are omitted.
+
+- Manifest loaded; feature flag, enterprise policy and user-setting checks all true.
+- Performance class: ServiceCrash; device capable: false; possible capabilities empty.
+- Detected VRAM: 0 MiB against a reported 3000 MiB threshold. This does not establish that the physical machine has no GPU; capability detection itself failed.
+- Install storage: 12720 MiB free against 20480 MiB required, a shortfall of 7760 MiB (7.58 GiB). Retention storage check passes.
+- Assets and models empty; prompt_api reported Not Supported. Current model crash count is 0/3, distinct from the ServiceCrash performance classification.
+
+No further flag toggling is justified by this report. First make adequate space on the Chrome-profile volume without deleting project/submission files. Separately inspect Chrome graphics acceleration and GPU diagnostics and verify the CPU/RAM configuration before selecting a supported backend. Freeing disk alone may not resolve ServiceCrash. No eligibility override, billing upgrade or unrelated-project change has been made. Successful on-device generation remains unverified.
