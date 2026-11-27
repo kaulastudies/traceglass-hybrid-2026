@@ -1,0 +1,59 @@
+name: Verify and deploy TraceGlass
+on:
+  push:
+    branches: [feat/hybrid-evidence-workbench]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: traceglass-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Build isolated test bundle and run checks
+        env:
+          VITE_FIREBASE_API_KEY: ''
+          VITE_FIREBASE_PROJECT_ID: ''
+          VITE_FIREBASE_APP_ID: ''
+          VITE_RECAPTCHA_SITE_KEY: ''
+        run: |
+          npm run build
+          npm test
+      - name: Build configured production bundle
+        env:
+          VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
+          VITE_RECAPTCHA_SITE_KEY: ${{ vars.VITE_RECAPTCHA_SITE_KEY }}
+          VITE_BUILD_COMMIT: ${{ github.sha }}
+          VITE_APPCHECK_DEBUG: 'false'
+        run: |
+          node --input-type=module -e "for (const key of ['VITE_FIREBASE_API_KEY','VITE_FIREBASE_PROJECT_ID','VITE_FIREBASE_APP_ID','VITE_RECAPTCHA_SITE_KEY']) { if (!process.env[key]) throw new Error('Missing deployment variable: '+key); } if(process.env.VITE_FIREBASE_PROJECT_ID !== 'traceglass-hybrid-2026') throw new Error('Project boundary violated');"
+          npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    if: github.ref == 'refs/heads/feat/hybrid-evidence-workbench'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy tested build
+        id: deployment
+        uses: actions/deploy-pages@v4
