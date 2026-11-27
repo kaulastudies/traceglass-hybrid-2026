@@ -1,25 +1,37 @@
-# Validation — 15 November 2026 IST
+# Validation — 27 November 2026 IST
 
 | Gate | Status | Evidence |
 | --- | --- | --- |
-| Separate project | PASS | Newly created `kaulastudies/traceglass-hybrid-2026`; no shared git history or deployment configuration |
-| Production bundle | PASS | `npm run build`; Vite 8.3.8; Firebase 13.3.0; Node 24.22.1 |
-| Local checks | PASS | `npm test`: 22 passed, 0 failed |
-| Eight known-good controls | PASS | Each reference response accepted; fabricated evidence rejected |
-| Outcome failures | PASS | Lost acknowledgement, conflicting sources and later reopening reject false completion |
-| Consent boundary | PASS | Cloud-capable modes blocked without boolean consent; device-only allowed |
-| Source metadata | PASS (unit) | Installed SDK lowercase values normalized; unknown metadata stays UNKNOWN |
-| Error denominator | PASS | Infrastructure errors reported separately from judged outputs |
-| UI behavior | PASS (JSDOM) | Production bundle renders 8 cases; scorer controls do not inflate run counts; missing configuration blocks calls |
-| Physical Chrome interaction | PASS (limited) | Deployed page loaded; scorer accepted 8/8 references and rejected 8/8 unsupported answers; cloud mode without consent blocked; live attempts stayed zero |
-| New Firebase project/web app | CREATED | traceglass-hybrid-2026, TraceGlass Web, free Spark plan; user completed project creation |
-| AI Logic | ENABLED | User approved Gemini terms; setup completed on Spark; optional AI monitoring left off |
-| App Check | PENDING | Provider registration requires a new reCAPTCHA Enterprise Web key; its Google Cloud agreement is awaiting confirmation; enforcement is not disabled |
-| On-device model | NOT RUN | Real device-model availability and generation unverified |
-| Cloud model | NOT RUN | No live inference requests or charges initiated |
-| Source authenticity | UNVERIFIED | Exports are unsigned client-side records; not independent attestations |
-| Deployment | PASS (scorer only) | https://kaulastudies.github.io/traceglass-hybrid-2026/ ; new repository Pages from feature branch /docs, HTTPS |
-| Hackathon registration | REGISTERED | Devpost confirmed registration; TraceGlass Hybrid project draft created |
-| Hackathon submission | DRAFT SAVED, NOT SUBMITTED | Project story, links and additional info saved; submit screen reached; live evidence and demo video pending |
+| Isolated project | PASS | Only traceglass-hybrid-2026 repository, Firebase project and Pages deployment used |
+| Production build | PASS | Configured build and deployment in [workflow 45936202728](https://github.com/kaulastudies/traceglass-hybrid-2026/actions/runs/45936202728) |
+| Automated checks | PASS | 30 tests passed, 0 failed; unconfigured production bundle tested before configured production build |
+| Dependency audit | PASS | npm audit: 0 known vulnerabilities at commit 25de8a4; transitive grpc override 1.13.6 |
+| Scorer controls | PASS | Eight reference controls accepted, unsupported controls rejected; these are not model runs |
+| Consent and evidence | PASS (automated plus browser) | Cloud requires consent; source contracts, malformed output and infrastructure failures remain distinct |
+| Firebase | CONFIGURED | Dedicated project and TraceGlass Web app, Gemini Developer API, Spark plan; no billing/trial enabled |
+| App Check | REGISTERED / ENFORCED | Production reCAPTCHA Enterprise web key restricted to kaulastudies.github.io; AI Logic Basic enforcement displayed |
+| Live deployment | PASS | [GitHub Pages](https://kaulastudies.github.io/traceglass-hybrid-2026/), Actions deploys existing feature branch |
+| First cloud batch | OBSERVED | Eight actual IN_CLOUD responses, eight INVALID_OUTPUT because responses used Markdown fences; retained in first-live-batch evidence |
+| Structured cloud batch | OBSERVED | Eight valid JSON responses, five exact-rubric PASS, three FAIL solely for extra citation IDs; all eight status/action pairs matched |
+| On-device initialization | BLOCKED | Local LanguageModel API unavailable (AI/api-not-enabled); generationStarted false, source UNKNOWN |
+| On-device generation | NOT VERIFIED | User must enable the official Chrome Prompt API flag and relaunch before retrying |
+| Source authenticity | LIMITED | SDK metadata and unsigned client records; no independent attestation |
+| Demo video | NOT RECORDED | Shot list prepared; genuine device run required before hybrid recording |
+| Devpost | DRAFT, NOT SUBMITTED | Final video, on-device evidence and final review remain |
 
-Commands: `npm run build && npm test`. UI tests require the current build. Tests use original controls and a DOM simulator; they do not demonstrate runtime use of a model. API compatibility was checked against the installed package declarations and Firebase's current documentation.
+## Live evidence and interpretation
+
+- [First live batch](evidence/2026-11-27-first-live-batch.json): build 55ee8fa, one device initialization failure and eight cloud responses rejected by the strict JSON parser. Raw responses were retained.
+- [Structured cloud batch](evidence/2026-11-27-structured-cloud-batch.json): build 28c33f1, shared JSON schema enabled for cloud and device. Cases TG01, TG04, TG05, TG06 and TG07 passed. TG02, TG03 and TG08 cited e1 in addition to the minimal reference e2.
+
+The latter three failures measure exact minimal-citation agreement. They do not demonstrate incorrect status/action classification or fabricated evidence. The reference grader was not relaxed after seeing these results. These eight selected cases are not a general accuracy estimate, model ranking or latency benchmark.
+
+Evidence was copied from the live application's visible attempt records. It includes raw outputs, SDK source metadata, prompt/dataset digests, build commit and timings. It is not a signed provider attestation. Downloads were triggered, but the downloaded files were not independently inspected.
+
+## Reproduction
+
+Use Node 24, run npm ci, then npm run build and npm test with VITE configuration absent for the missing-configuration UI tests. Build the deployed bundle separately with the dedicated Firebase web configuration and production App Check key. The Pages workflow performs both steps and an audit gate.
+
+For the device model, follow [Firebase's hybrid web setup](https://firebase.google.com/docs/ai-logic/hybrid/web/get-started): enable chrome://flags/#prompt-api-for-gemini-nano-multimodal-input in local Chrome, relaunch, then run device-only. Hardware, storage and model availability may still block initialization; record any actual error. Do not replace a blocked device run with a fixture or cloud result.
+
+After a successful device batch, retain its full records, run a comparable cloud batch if needed, record the working application and complete the submission review. Final contest agreement acceptance requires the submitter's confirmation.

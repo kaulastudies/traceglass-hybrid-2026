@@ -1,29 +1,35 @@
 ## Inspiration
 
-Hybrid inference changes where a model runs, but developers still need to check whether its answers are supported by evidence. A plan to fix an issue is not proof of a fix. A timeout is not proof of success. A later record can reopen a case that looked resolved.
+Hybrid inference changes where a model runs, but developers still need to check whether its answers follow the records. A plan to fix an issue is not proof of a fix. A timeout leaves the outcome uncertain. A later report can reopen a case that looked resolved.
 
-TraceGlass Hybrid applies that question to eight original, fictional support cases.
+TraceGlass Hybrid turns that question into eight original, fictional support cases that a developer can inspect in a browser.
 
 ## What it does
 
-The browser workbench lets a developer choose device-only, device-preferred or cloud-only inference through Firebase AI Logic. Cloud-capable modes require explicit consent for the displayed synthetic records. A deterministic scorer checks each structured answer against a frozen reference: the reported outcome, the next action and the cited evidence.
+The workbench offers device-only, device-preferred and cloud-only inference through Firebase AI Logic. Cloud-capable modes require explicit consent for the displayed synthetic records. Each answer is checked against a frozen reference: outcome, next action and a minimal set of supporting record IDs.
 
-The implementation preserves raw responses, actual inference-source metadata, timing and verdicts in an exportable JSON record. Infrastructure errors are counted separately from scored outputs. A separate scorer check is clearly labeled and never counted as an AI run.
+The evidence view keeps the raw response, actual source reported by the SDK, setup and generation timings, verdict, build commit and prompt/data digests. Infrastructure failures remain separate from scored model outputs. A clearly labeled reference check tests the scorer and never counts as an AI run.
 
 ## How it is built
 
-JavaScript, Vite and the Firebase JavaScript SDK, with Firebase AI Logic and App Check integration. The eight cases cover confirmed resolution, plans without completion, missing acknowledgement, conflicting evidence, an instruction embedded in a record, reopening after success, absent outcome evidence and independent confirmation.
+JavaScript, Vite and the Firebase JavaScript SDK, using Firebase AI Logic and enforced App Check. The dedicated Firebase project runs on Spark. A production reCAPTCHA web key is restricted to the deployment domain. GitHub Actions checks, builds and deploys the public application.
 
-The source is in a new MIT-licensed repository. The Firebase project and deployment were created specifically for this entry. No production records are used.
+Cloud and device requests share a JSON output schema. The eight cases include confirmed resolution, an incomplete plan, missing acknowledgement, conflicting records, an embedded instruction, reopening after success, absent evidence and independent confirmation. The project has its own MIT-licensed repository and uses no production support records.
 
-## Verified so far
+## Challenges and observed results
 
-The production build and 22 automated checks pass. The deployed browser interface accepted all eight reference answers and rejected all eight unsupported answers. A cloud-mode attempt without consent was blocked, with zero live attempts recorded.
+The first cloud batch returned real model responses inside Markdown fences, which the strict parser rejected. We preserved those failures and added structured-output constraints through the SDK.
 
-The dedicated Firebase project and web app have been created. Live device/cloud execution, App Check setup and the required demo video are still being completed. This entry remains a draft; the scorer results above are not model performance results.
+The next cloud batch returned valid JSON for all eight cases. Every status and next-action pair matched the reference. Five responses passed the complete rubric; three cited an extra record and failed the strict minimal-evidence check. That is a citation-set mismatch, not evidence that the outcome was wrong. The raw records and the earlier failures are published in the repository.
 
-## What we learned and what comes next
+Thirty automated checks pass, and the latest dependency audit reports zero known vulnerabilities. App Check and live cloud inference are verified. On-device initialization currently reports that Chrome's LanguageModel API is not enabled, so successful device generation remains unverified. The demo video and final submission are still pending.
 
-A useful comparison must record which inference source actually answered and distinguish invalid output from infrastructure failure. Eight controls are enough to inspect specific behaviors, but they do not establish a general model ranking.
+## What we learned
 
-Next: complete live inference verification, capture reproducible evidence from both modes and record the working demo.
+A useful comparison needs to preserve the inconvenient results. A valid answer can fail an overly strict citation rule; an infrastructure error should not become a model-quality score. Source metadata also needs to remain visible: a requested device mode is not proof that a device model answered.
+
+Eight selected controls help inspect these specific behaviors. They do not establish a general model ranking, and unsigned client records are not independent attestations.
+
+## What's next
+
+Enable the required Chrome model setting, verify actual on-device generation, preserve a comparable device batch, and record the working hybrid demo before final submission.

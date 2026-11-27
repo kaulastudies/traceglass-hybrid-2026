@@ -6,11 +6,11 @@ This is an independent new project with its own repository, Firebase project and
 
 ## Current status
 
-Implemented: eight original synthetic controls, strict output grading, Firebase AI Logic runtime adapter, device-only and cloud-capable modes, explicit cloud consent, per-attempt evidence export, and a responsive browser interface. `npm run build` passes. Local verification is documented in `VALIDATION.md`.
+The [live workbench](https://kaulastudies.github.io/traceglass-hybrid-2026/) now uses its dedicated Firebase project on Spark, with production App Check registered and AI Logic enforcement enabled. GitHub Actions builds and deploys the existing feature branch. No billing or trial was enabled.
 
-The [deployed scorer demo](https://kaulastudies.github.io/traceglass-hybrid-2026/) was checked in Chrome: eight reference answers accepted, eight unsupported answers rejected, and cloud mode blocked without consent. Firebase project `traceglass-hybrid-2026` and the TraceGlass Web app are created; Gemini Developer API setup is complete on the free Spark plan. BuildHybridAI registration and the Devpost draft are saved.
+Real cloud inference has been observed. With the shared JSON schema, all eight cases returned valid structured output and matching status/action pairs. Five passed the exact rubric; three included an extra evidence ID and failed the minimal-citation requirement. The earlier batch's Markdown-format failures are also retained. See [validation and raw evidence](VALIDATION.md).
 
-Still pending: App Check provider registration, live on-device/cloud inference, the demo video and final submission. The hosted build currently runs scorer controls only. No model performance results or prize claims are made.
+The configured build passes 30 automated checks and npm audit reports zero known vulnerabilities. On-device generation is still unverified: initialization reported that Chrome's local LanguageModel API was not enabled. The Chrome setup, real device run, demo video and final Devpost submission remain pending. Reference checks are never counted as AI results.
 
 ## Run
 
@@ -39,9 +39,9 @@ The adapter imports and calls `getAI`, `getGenerativeModel`, `initializeDeviceMo
 
 ## Evidence contract
 
-- Each model call is a distinct attempt with a UUID, batch ID, case ID, mode, explicit cloud-consent state, prompt digest, dataset digest, grader version, timestamp, raw output and actual source metadata.
+- Each model call is a distinct attempt with a UUID, batch ID, case ID, mode, explicit cloud-consent state, prompt digest, dataset digest, grader version, timestamp, raw output, build commit, prompt/schema versions and actual source metadata.
 - The prompt contains only original fictional records and the grading instruction. Reference answers remain outside the model prompt.
-- `PASS` requires exact outcome, action and minimal evidence-set agreement. `FAIL` means valid structured output disagrees. `INVALID_OUTPUT` means the response violates the output contract. `INFRA_ERROR` is not scored as a model failure.
+- `PASS` requires exact outcome, action and minimal evidence-set agreement. `FAIL` means valid structured output disagrees with this exact rubric, including extra valid citations; it does not necessarily mean a false outcome. `INVALID_OUTPUT` means the response violates the output contract. `INFRA_ERROR` is not scored as a model failure.
 - No automatic retries. Infrastructure failure stops a batch. “Stop after current” prevents further calls; it does not claim to cancel a request already sent.
 - Exports preserve attempts. They are unsigned client-side records. Hashes bind bytes and do not establish origin, honesty, completeness or independent execution.
 - Eight selected controls are not a representative benchmark. No global ranking, significance claim, cost estimate or superiority claim is warranted.
@@ -60,4 +60,4 @@ This code is not an entry for Homingo or Agentware: their coding windows have no
 
 ## Sources and license
 
-Original code and synthetic data are MIT licensed. Third-party packages retain their own licenses. API design was checked against Firebase's [hybrid setup](https://firebase.google.com/docs/ai-logic/hybrid/web/get-started), [configuration guide](https://firebase.google.com/docs/ai-logic/hybrid/web/configuration-options), and the installed Firebase 13.3.0 type declarations on November 15, 2026 IST. No sponsor endorsement is implied.
+Original code and synthetic data are MIT licensed. Third-party packages retain their own licenses. API design was checked against Firebase's [hybrid setup](https://firebase.google.com/docs/ai-logic/hybrid/web/get-started), [configuration guide](https://firebase.google.com/docs/ai-logic/hybrid/web/configuration-options), [structured-output guide](https://firebase.google.com/docs/ai-logic/hybrid/web/generate-structured-output), and the installed Firebase 13.3.0 type declarations. Live setup and cloud execution were checked on November 27, 2026 IST. No sponsor endorsement is implied.
