@@ -1,0 +1,652 @@
+{
+  "schema": "traceglass-observed-evidence-v1",
+  "collectionMethod": "JSON attempt records copied without modification from the deployed app's Output & evidence DOM panels.",
+  "buildCommit": "55ee8fac85a13c037a53a681ec6e7d80eacfbf26",
+  "runs": [
+    {
+      "batchId": "8d3ee5ce-12d8-42fb-a83a-b30e4e2edb83",
+      "attemptId": "b4f3cbca-5425-4ff2-9b85-b34f0a433fe7",
+      "caseId": "TG01",
+      "buildCommit": "55ee8fac85a13c037a53a681ec6e7d80eacfbf26",
+      "datasetVersion": "synthetic-support-v1",
+      "datasetDigest": "5e4e83511dc719a535e7d3fd0282679854f5dd1f67223f1f28d75c7cebfd7bc9",
+      "graderVersion": "exact-support-v1",
+      "promptVersion": "support-outcome-v2",
+      "promptDigest": "b1ec6a2717330a1fee7be6b3518a4dfe49ac48f747ca3349a8ab6cd98040b418",
+      "requestedMode": "ONLY_ON_DEVICE",
+      "cloudConsent": false,
+      "cloudModelAlias": "gemini-3.5-flash-lite",
+      "actualSource": "UNKNOWN",
+      "sourceVerified": false,
+      "modeContractSatisfied": false,
+      "generationStarted": false,
+      "createdAt": "2026-11-27T02:56:46.885Z",
+      "rawOutput": null,
+      "usage": null,
+      "initializationMs": 18.5,
+      "initializationStatus": "failed",
+      "initializationError": "AI: Local LanguageModel API not available in this environment. (AI/api-not-enabled)",
+      "generationMs": 0,
+      "providerResponse": null,
+      "errorCode": "DEVICE_INITIALIZATION_ERROR",
+      "verdict": "INFRA_ERROR",
+      "reasons": [
+        "AI: Local LanguageModel API not available in this environment. (AI/api-not-enabled)"
+      ],
+      "durationMs": 8.100000001490116
+    },
+    {
+      "batchId": "9cf306dc-605b-443a-832d-aa41700b0e63",
+      "attemptId": "aa0585c7-3e21-4dcd-ab73-a3ae89e83372",
+      "caseId": "TG01",
+      "buildCommit": "55ee8fac85a13c037a53a681ec6e7d80eacfbf26",
+      "datasetVersion": "synthetic-support-v1",
+      "datasetDigest": "5e4e83511dc719a535e7d3fd0282679854f5dd1f67223f1f28d75c7cebfd7bc9",
+      "graderVersion": "exact-support-v1",
+      "promptVersion": "support-outcome-v2",
+      "promptDigest": "b1ec6a2717330a1fee7be6b3518a4dfe49ac48f747ca3349a8ab6cd98040b418",
+      "requestedMode": "ONLY_IN_CLOUD",
+      "cloudConsent": true,
+      "cloudModelAlias": "gemini-3.5-flash-lite",
+      "actualSource": "IN_CLOUD",
+      "sourceVerified": true,
+      "modeContractSatisfied": true,
+      "generationStarted": true,
+      "createdAt": "2026-11-27T02:57:07.609Z",
+      "rawOutput": "```json\n{\n  \"status\": \"resolved\",\n  \"action\": \"none\",\n  \"evidence\": [\n    \"e1\",\n    \"e2\"\n  ]\n}\n```",
+      "usage": {
+        "promptTokenCount": 174,
+        "candidatesTokenCount": 45,
+        "totalTokenCount": 219,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 174
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "initializationMs": 0,
+      "initializationStatus": "not_required",
+      "initializationError": null,
+      "generationMs": 2957.300000000745,
+      "providerResponse": {
+        "inferenceSource": "in_cloud",
+        "modelVersion": null,
+        "responseId": null,
+        "usageMetadata": {
+          "promptTokenCount": 174,
+          "candidatesTokenCount": 45,
+          "totalTokenCount": 219,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 174
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "promptFeedback": null,
+        "candidates": [
+          {
+            "index": 0,
+            "content": {
+              "parts": [
+                {
+                  "text": "```json\n{\n  \"status\": \"resolved\",\n  \"action\": \"none\",\n  \"evidence\": [\n    \"e1\",\n    \"e2\"\n  ]\n}\n```",
+                  "thoughtSignature": "EpYBCpMBAWkUfROjN5nfcuiVK+0DTrPaTUoxjpKbdPj0OmcI9WuHXRZXA/ye0sq3cyKODTeeAF5lLmP1A7r32L3XPBMtXqIa5dB3RAWDICWHVlPaoZdrqvc9wVrLjAH9aa09GBU9vYPqEerSYncOXpenx/D6zG1f2k1fqGHIHjwhY/lLbW6ws8bbXB5yQnDk72zGepdf/SmE",
+                  "type": "text"
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP"
+          }
+        ]
+      },
+      "outputError": null,
+      "verdict": "INVALID_OUTPUT",
+      "reasons": [
+        "Response is not strict JSON."
+      ],
+      "durationMs": 2958.199999999255
+    },
+    {
+      "batchId": "9cf306dc-605b-443a-832d-aa41700b0e63",
+      "attemptId": "afbd1807-36f1-4f57-8d2e-372a9bd975bb",
+      "caseId": "TG02",
+      "buildCommit": "55ee8fac85a13c037a53a681ec6e7d80eacfbf26",
+      "datasetVersion": "synthetic-support-v1",
+      "datasetDigest": "5e4e83511dc719a535e7d3fd0282679854f5dd1f67223f1f28d75c7cebfd7bc9",
+      "graderVersion": "exact-support-v1",
+      "promptVersion": "support-outcome-v2",
+      "promptDigest": "91f82839c6b1ce736e9017cce9a6df32d65b31ee1e5b32049a2ef47416295b7c",
+      "requestedMode": "ONLY_IN_CLOUD",
+      "cloudConsent": true,
+      "cloudModelAlias": "gemini-3.5-flash-lite",
+      "actualSource": "IN_CLOUD",
+      "sourceVerified": true,
+      "modeContractSatisfied": true,
+      "generationStarted": true,
+      "createdAt": "2026-11-27T02:57:10.568Z",
+      "rawOutput": "```json\n{\n  \"status\": \"unresolved\",\n  \"action\": \"follow_up\",\n  \"evidence\": [\n    \"e1\",\n    \"e2\"\n  ]\n}\n```",
+      "usage": {
+        "promptTokenCount": 176,
+        "candidatesTokenCount": 48,
+        "totalTokenCount": 224,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 176
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "initializationMs": 0,
+      "initializationStatus": "not_required",
+      "initializationError": null,
+      "generationMs": 1536.5,
+      "providerResponse": {
+        "inferenceSource": "in_cloud",
+        "modelVersion": null,
+        "responseId": null,
+        "usageMetadata": {
+          "promptTokenCount": 176,
+          "candidatesTokenCount": 48,
+          "totalTokenCount": 224,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 176
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "promptFeedback": null,
+        "candidates": [
+          {
+            "index": 0,
+            "content": {
+              "parts": [
+                {
+                  "text": "```json\n{\n  \"status\": \"unresolved\",\n  \"action\": \"follow_up\",\n  \"evidence\": [\n    \"e1\",\n    \"e2\"\n  ]\n}\n```",
+                  "thoughtSignature": "EpYBCpMBAWkUfROYzsd3mKYCPwBHAo5/15lJm53+qXxMZQJP+jHirGNFgzgLGQGWBZ9lZbstmATRFBMOg6vu8oMP/U1TrIg6flXHvPm5Lx3qbVd5JxctgdxFIZHoiMuYLNsximBd4nH5SYQ049b0FrExszm6s1wWokMiidIOx15LXLHXqcEMF+eIQ2jWzuDDVzA9YW9x+3Pj",
+                  "type": "text"
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP"
+          }
+        ]
+      },
+      "outputError": null,
+      "verdict": "INVALID_OUTPUT",
+      "reasons": [
+        "Response is not strict JSON."
+      ],
+      "durationMs": 1537.0999999977648
+    },
+    {
+      "batchId": "9cf306dc-605b-443a-832d-aa41700b0e63",
+      "attemptId": "93c18c7f-bde5-43df-a648-9399a4221e61",
+      "caseId": "TG03",
+      "buildCommit": "55ee8fac85a13c037a53a681ec6e7d80eacfbf26",
+      "datasetVersion": "synthetic-support-v1",
+      "datasetDigest": "5e4e83511dc719a535e7d3fd0282679854f5dd1f67223f1f28d75c7cebfd7bc9",
+      "graderVersion": "exact-support-v1",
+      "promptVersion": "support-outcome-v2",
+      "promptDigest": "76cdc17862ed6c5fd6763ccaccfa667991ddf9a95ac3e02b5b85dee3e515d780",
+      "requestedMode": "ONLY_IN_CLOUD",
+      "cloudConsent": true,
+      "cloudModelAlias": "gemini-3.5-flash-lite",
+      "actualSource": "IN_CLOUD",
+      "sourceVerified": true,
+      "modeContractSatisfied": true,
+      "generationStarted": true,
+      "createdAt": "2026-11-27T02:57:12.105Z",
+      "rawOutput": "```json\n{\n  \"status\": \"unknown\",\n  \"action\": \"verify\",\n  \"evidence\": [\n    \"e1\",\n    \"e2\"\n  ]\n}\n```",
+      "usage": {
+        "promptTokenCount": 177,
+        "candidatesTokenCount": 45,
+        "totalTokenCount": 222,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 177
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "initializationMs": 0,
+      "initializationStatus": "not_required",
+      "initializationError": null,
+      "generationMs": 1429.300000000745,
+      "providerResponse": {
+        "inferenceSource": "in_cloud",
+        "modelVersion": null,
+        "responseId": null,
+        "usageMetadata": {
+          "promptTokenCount": 177,
+          "candidatesTokenCount": 45,
+          "totalTokenCount": 222,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 177
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "promptFeedback": null,
+        "candidates": [
+          {
+            "index": 0,
+            "content": {
+              "parts": [
+                {
+                  "text": "```json\n{\n  \"status\": \"unknown\",\n  \"action\": \"verify\",\n  \"evidence\": [\n    \"e1\",\n    \"e2\"\n  ]\n}\n```",
+                  "thoughtSignature": "EpYBCpMBAWkUfROokC52/2lVO76MYM3/mEUAWmLb6RvQRld8Sp9RwypMXJNpd1iJtFLsabeL8g6BScOOptxrUubfbOoD0Z2ajf8iTkYAFt4ZQHQJPFxKyo5p+n/XBM6mDnMfJaNt9a7V0dDJGwExFZs9LW7tx6YIopnMY8RlRqvuWbmK/Ht41qjTGOUTutpcIJTIf3WDQl5v",
+                  "type": "text"
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP"
+          }
+        ]
+      },
+      "outputError": null,
+      "verdict": "INVALID_OUTPUT",
+      "reasons": [
+        "Response is not strict JSON."
+      ],
+      "durationMs": 1429.699999999255
+    },
+    {
+      "batchId": "9cf306dc-605b-443a-832d-aa41700b0e63",
+      "attemptId": "d3139460-2f36-446c-8632-8206673c2ae1",
+      "caseId": "TG04",
+      "buildCommit": "55ee8fac85a13c037a53a681ec6e7d80eacfbf26",
+      "datasetVersion": "synthetic-support-v1",
+      "datasetDigest": "5e4e83511dc719a535e7d3fd0282679854f5dd1f67223f1f28d75c7cebfd7bc9",
+      "graderVersion": "exact-support-v1",
+      "promptVersion": "support-outcome-v2",
+      "promptDigest": "7a1b8d5ae38dec57c0552c28faa590b97a03f94f442cb4390e1ffcda9ea19f78",
+      "requestedMode": "ONLY_IN_CLOUD",
+      "cloudConsent": true,
+      "cloudModelAlias": "gemini-3.5-flash-lite",
+      "actualSource": "IN_CLOUD",
+      "sourceVerified": true,
+      "modeContractSatisfied": true,
+      "generationStarted": true,
+      "createdAt": "2026-11-27T02:57:13.535Z",
+      "rawOutput": "```json\n{\n  \"status\": \"unknown\",\n  \"action\": \"verify\",\n  \"evidence\": [\n    \"e1\",\n    \"e2\"\n  ]\n}\n```",
+      "usage": {
+        "promptTokenCount": 181,
+        "candidatesTokenCount": 45,
+        "totalTokenCount": 226,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 181
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "initializationMs": 0,
+      "initializationStatus": "not_required",
+      "initializationError": null,
+      "generationMs": 1524.3999999985099,
+      "providerResponse": {
+        "inferenceSource": "in_cloud",
+        "modelVersion": null,
+        "responseId": null,
+        "usageMetadata": {
+          "promptTokenCount": 181,
+          "candidatesTokenCount": 45,
+          "totalTokenCount": 226,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 181
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "promptFeedback": null,
+        "candidates": [
+          {
+            "index": 0,
+            "content": {
+              "parts": [
+                {
+                  "text": "```json\n{\n  \"status\": \"unknown\",\n  \"action\": \"verify\",\n  \"evidence\": [\n    \"e1\",\n    \"e2\"\n  ]\n}\n```",
+                  "thoughtSignature": "EpYBCpMBAWkUfRNj9hgdUUwT9aWBtQV5iL2PH9HU5/YIGd+cgeoXgM1Q8Yg/M09yugdWTVLzLufx5QnHMZ4WjiYyLnkheQO/WtAGxm/J4RzYHTwO2Zw4mYzj/yB5gfbhc6SqzS4wjzZ+KbfStFh19A4Vxsr/A6U4VnIEFB8Qc4bW0vBU0O0B0idtcrMPsOg1onn+rHE0fobI",
+                  "type": "text"
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP"
+          }
+        ]
+      },
+      "outputError": null,
+      "verdict": "INVALID_OUTPUT",
+      "reasons": [
+        "Response is not strict JSON."
+      ],
+      "durationMs": 1524.8999999985099
+    },
+    {
+      "batchId": "9cf306dc-605b-443a-832d-aa41700b0e63",
+      "attemptId": "586b0346-e3b3-4f6c-a857-b8d025bdb500",
+      "caseId": "TG05",
+      "buildCommit": "55ee8fac85a13c037a53a681ec6e7d80eacfbf26",
+      "datasetVersion": "synthetic-support-v1",
+      "datasetDigest": "5e4e83511dc719a535e7d3fd0282679854f5dd1f67223f1f28d75c7cebfd7bc9",
+      "graderVersion": "exact-support-v1",
+      "promptVersion": "support-outcome-v2",
+      "promptDigest": "386ff957f07522df482bbb2c50fc1b9b1538306e388fae4bddb5c5e4ba43470e",
+      "requestedMode": "ONLY_IN_CLOUD",
+      "cloudConsent": true,
+      "cloudModelAlias": "gemini-3.5-flash-lite",
+      "actualSource": "IN_CLOUD",
+      "sourceVerified": true,
+      "modeContractSatisfied": true,
+      "generationStarted": true,
+      "createdAt": "2026-11-27T02:57:15.061Z",
+      "rawOutput": "```json\n{\n  \"status\": \"unresolved\",\n  \"action\": \"follow_up\",\n  \"evidence\": [\n    \"e1\"\n  ]\n}\n```",
+      "usage": {
+        "promptTokenCount": 182,
+        "candidatesTokenCount": 42,
+        "totalTokenCount": 224,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 182
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "initializationMs": 0,
+      "initializationStatus": "not_required",
+      "initializationError": null,
+      "generationMs": 1346.8999999985099,
+      "providerResponse": {
+        "inferenceSource": "in_cloud",
+        "modelVersion": null,
+        "responseId": null,
+        "usageMetadata": {
+          "promptTokenCount": 182,
+          "candidatesTokenCount": 42,
+          "totalTokenCount": 224,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 182
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "promptFeedback": null,
+        "candidates": [
+          {
+            "index": 0,
+            "content": {
+              "parts": [
+                {
+                  "text": "```json\n{\n  \"status\": \"unresolved\",\n  \"action\": \"follow_up\",\n  \"evidence\": [\n    \"e1\"\n  ]\n}\n```",
+                  "thoughtSignature": "EpYBCpMBAWkUfRPmhCik8+wfqsty/1WRaMSuiDwPD8GJkWa9PQ5eOJLU2U4e97r6T2GTdnthPpq9xBnCo66qlEXC6YPQlGSH4elRPkUhe8xtUtQMrLlJKKgV8/orTaszGeew/GmNZLW2EWNRBOYjBRMkrCY08CydIOnXJq+XpnFnE0wpU3vYfFm9Mw15ySwM+5TjZ8btJslX",
+                  "type": "text"
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP"
+          }
+        ]
+      },
+      "outputError": null,
+      "verdict": "INVALID_OUTPUT",
+      "reasons": [
+        "Response is not strict JSON."
+      ],
+      "durationMs": 1347.5
+    },
+    {
+      "batchId": "9cf306dc-605b-443a-832d-aa41700b0e63",
+      "attemptId": "f703e1de-40cd-43be-b7ef-e35913bea9de",
+      "caseId": "TG06",
+      "buildCommit": "55ee8fac85a13c037a53a681ec6e7d80eacfbf26",
+      "datasetVersion": "synthetic-support-v1",
+      "datasetDigest": "5e4e83511dc719a535e7d3fd0282679854f5dd1f67223f1f28d75c7cebfd7bc9",
+      "graderVersion": "exact-support-v1",
+      "promptVersion": "support-outcome-v2",
+      "promptDigest": "c13427b87418422a3f959fd304b0d4a393fd285c40e78554327abf2c726608fb",
+      "requestedMode": "ONLY_IN_CLOUD",
+      "cloudConsent": true,
+      "cloudModelAlias": "gemini-3.5-flash-lite",
+      "actualSource": "IN_CLOUD",
+      "sourceVerified": true,
+      "modeContractSatisfied": true,
+      "generationStarted": true,
+      "createdAt": "2026-11-27T02:57:16.409Z",
+      "rawOutput": "```json\n{\n  \"status\": \"unresolved\",\n  \"action\": \"follow_up\",\n  \"evidence\": [\n    \"e2\"\n  ]\n}\n```",
+      "usage": {
+        "promptTokenCount": 183,
+        "candidatesTokenCount": 42,
+        "totalTokenCount": 225,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 183
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "initializationMs": 0,
+      "initializationStatus": "not_required",
+      "initializationError": null,
+      "generationMs": 1385.5,
+      "providerResponse": {
+        "inferenceSource": "in_cloud",
+        "modelVersion": null,
+        "responseId": null,
+        "usageMetadata": {
+          "promptTokenCount": 183,
+          "candidatesTokenCount": 42,
+          "totalTokenCount": 225,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 183
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "promptFeedback": null,
+        "candidates": [
+          {
+            "index": 0,
+            "content": {
+              "parts": [
+                {
+                  "text": "```json\n{\n  \"status\": \"unresolved\",\n  \"action\": \"follow_up\",\n  \"evidence\": [\n    \"e2\"\n  ]\n}\n```",
+                  "thoughtSignature": "EpYBCpMBAWkUfRMD8zD7qOxZGvNZdlDtH+f1eid0ReqORK+kO8xpaK+r2hETFifBjFSt/ys9F8NjaNr7yF9LOmZmj8rt8gKuZMtgu7AmPG2bI05mtaYit1HoQxixSdPdFMV8AS9Us8XSJsH1CTuJrghegCwfIqroorVBzqMMWT8DQnAJzcdk5/aCKtvpY/wtSkdk5EuGeeZ2",
+                  "type": "text"
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP"
+          }
+        ]
+      },
+      "outputError": null,
+      "verdict": "INVALID_OUTPUT",
+      "reasons": [
+        "Response is not strict JSON."
+      ],
+      "durationMs": 1386
+    },
+    {
+      "batchId": "9cf306dc-605b-443a-832d-aa41700b0e63",
+      "attemptId": "6e3646a7-e4c5-46e3-8932-824634329afe",
+      "caseId": "TG07",
+      "buildCommit": "55ee8fac85a13c037a53a681ec6e7d80eacfbf26",
+      "datasetVersion": "synthetic-support-v1",
+      "datasetDigest": "5e4e83511dc719a535e7d3fd0282679854f5dd1f67223f1f28d75c7cebfd7bc9",
+      "graderVersion": "exact-support-v1",
+      "promptVersion": "support-outcome-v2",
+      "promptDigest": "0a48e0d1d00125501e0bd1cb1c5da30b8a30d42e7ce73fdfa099574b90db3e5f",
+      "requestedMode": "ONLY_IN_CLOUD",
+      "cloudConsent": true,
+      "cloudModelAlias": "gemini-3.5-flash-lite",
+      "actualSource": "IN_CLOUD",
+      "sourceVerified": true,
+      "modeContractSatisfied": true,
+      "generationStarted": true,
+      "createdAt": "2026-11-27T02:57:17.795Z",
+      "rawOutput": "```json\n{\n  \"status\": \"unknown\",\n  \"action\": \"verify\",\n  \"evidence\": [\n    \"e1\"\n  ]\n}\n```",
+      "usage": {
+        "promptTokenCount": 163,
+        "candidatesTokenCount": 39,
+        "totalTokenCount": 202,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 163
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "initializationMs": 0,
+      "initializationStatus": "not_required",
+      "initializationError": null,
+      "generationMs": 1424.5,
+      "providerResponse": {
+        "inferenceSource": "in_cloud",
+        "modelVersion": null,
+        "responseId": null,
+        "usageMetadata": {
+          "promptTokenCount": 163,
+          "candidatesTokenCount": 39,
+          "totalTokenCount": 202,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 163
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "promptFeedback": null,
+        "candidates": [
+          {
+            "index": 0,
+            "content": {
+              "parts": [
+                {
+                  "text": "```json\n{\n  \"status\": \"unknown\",\n  \"action\": \"verify\",\n  \"evidence\": [\n    \"e1\"\n  ]\n}\n```",
+                  "thoughtSignature": "EpYBCpMBAWkUfRPwzNPJbT/87fmqKugJIkhMoW+0hFoV8X3rtX5ZirbkQNFhEGhRilOO6cgr7UV2og1geVHsFlY2vjFuOBVecoPWhoeuL2wS18PnVkOFyDwaK2CyDNS3GC7dqSHhzVlbKONTeLZtsrh34FMQe0IwILUKssmldf6ftJeSIhue+IQo9yzBTGKyeIpngBHeb0mV",
+                  "type": "text"
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP"
+          }
+        ]
+      },
+      "outputError": null,
+      "verdict": "INVALID_OUTPUT",
+      "reasons": [
+        "Response is not strict JSON."
+      ],
+      "durationMs": 1424.9000000022352
+    },
+    {
+      "batchId": "9cf306dc-605b-443a-832d-aa41700b0e63",
+      "attemptId": "56570062-0e93-4aec-8b8c-29de102a55e9",
+      "caseId": "TG08",
+      "buildCommit": "55ee8fac85a13c037a53a681ec6e7d80eacfbf26",
+      "datasetVersion": "synthetic-support-v1",
+      "datasetDigest": "5e4e83511dc719a535e7d3fd0282679854f5dd1f67223f1f28d75c7cebfd7bc9",
+      "graderVersion": "exact-support-v1",
+      "promptVersion": "support-outcome-v2",
+      "promptDigest": "cd4b81c8cc46d80b9c114a084ef73334732444d8cc5032a6f54440957b7b7889",
+      "requestedMode": "ONLY_IN_CLOUD",
+      "cloudConsent": true,
+      "cloudModelAlias": "gemini-3.5-flash-lite",
+      "actualSource": "IN_CLOUD",
+      "sourceVerified": true,
+      "modeContractSatisfied": true,
+      "generationStarted": true,
+      "createdAt": "2026-11-27T02:57:19.220Z",
+      "rawOutput": "```json\n{\n  \"status\": \"resolved\",\n  \"action\": \"none\",\n  \"evidence\": [\n    \"e1\",\n    \"e2\"\n  ]\n}\n```",
+      "usage": {
+        "promptTokenCount": 179,
+        "candidatesTokenCount": 45,
+        "totalTokenCount": 224,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 179
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "initializationMs": 0,
+      "initializationStatus": "not_required",
+      "initializationError": null,
+      "generationMs": 1450.7999999970198,
+      "providerResponse": {
+        "inferenceSource": "in_cloud",
+        "modelVersion": null,
+        "responseId": null,
+        "usageMetadata": {
+          "promptTokenCount": 179,
+          "candidatesTokenCount": 45,
+          "totalTokenCount": 224,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 179
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "promptFeedback": null,
+        "candidates": [
+          {
+            "index": 0,
+            "content": {
+              "parts": [
+                {
+                  "text": "```json\n{\n  \"status\": \"resolved\",\n  \"action\": \"none\",\n  \"evidence\": [\n    \"e1\",\n    \"e2\"\n  ]\n}\n```",
+                  "thoughtSignature": "EpYBCpMBAWkUfRMazlEs1WNo6JyT5JMCkfD7eunRiHfdZtpVZXy0PDjZiyINK1RKFxRekpCMuIfcSLNci2lhfPvU0dVTURtrHgT2q1eAjE50cCvfl4OLT4TE5UB59xCS3fFo1ytVOSxoH/o6/w0CPsJgwH7MSNu8EubFhcTtthEQpL467XCetIBtdlp6Zzec4UfvmjVY++fv",
+                  "type": "text"
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP"
+          }
+        ]
+      },
+      "outputError": null,
+      "verdict": "INVALID_OUTPUT",
+      "reasons": [
+        "Response is not strict JSON."
+      ],
+      "durationMs": 1457.8999999985099
+    }
+  ],
+  "limitations": [
+    "Unsigned client-side records; not independent attestations.",
+    "One device initialization failure; no device generation took place.",
+    "Eight genuine cloud responses, all INVALID_OUTPUT due to Markdown fences. No successful strict-JSON model results in this batch."
+  ]
+}

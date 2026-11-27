@@ -25,6 +25,8 @@ $('config').textContent=configured()?'Configured; live runs not yet verified.':'
 $('status').textContent='Ready. No model calls have been made.';
 function refresh(){
   const s=summarize(runs);$('attempts').textContent=s.attempts;$('judged').textContent=s.judged;$('passed').textContent=s.passRate===null?'—':`${Math.round(s.passRate*100)}%`;$('errors').textContent=s.counts.INFRA_ERROR;
+  const verified=runs.filter(r=>r.sourceVerified && r.modeContractSatisfied && r.generationStarted);
+  if(verified.length) $('config').textContent=`Observed this session: ${verified.filter(r=>r.actualSource==='ON_DEVICE').length} device responses; ${verified.filter(r=>r.actualSource==='IN_CLOUD').length} cloud responses. Answer quality is reported separately.`;
   $('export').disabled=!runs.length;$('empty').hidden=Boolean(runs.length);
 }
 function addRow(run){
@@ -55,7 +57,7 @@ $('run').onclick=async()=>{
       // Stop on infrastructure failure rather than repeat a failing or billable call.
       if(run.verdict==='INFRA_ERROR'){stop=true;break;}
     }
-    $('status').textContent=stop?'Batch stopped. Completed attempts are preserved.':'Batch complete. Export the evidence or compare another mode.';
+    $('status').textContent=stop?`Batch stopped: ${runs.at(-1)?.reasons?.[0]??'stop requested'}. Completed attempts are preserved.`:'Batch complete. Export the evidence or compare another mode.';
   }catch(error){$('status').textContent=`Batch could not complete: ${error.message}`;}
   finally{running=false;for(const id of ['run','mode','consent'])$(id).disabled=false;$('stop').disabled=true;$('consent').checked=false;}
 };
