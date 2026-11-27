@@ -30,3 +30,14 @@ test('cloud mode without consent fails before initialization',()=>{
   assert.match(d.querySelector('#status').textContent,/explicit consent/);
   assert.equal(d.querySelectorAll('#results tr').length,0);dom.window.close();
 });
+
+test('readiness check does not fabricate or count a live attempt',async()=>{
+  const dom=app(),d=dom.window.document;
+  d.querySelector('#readiness').click();
+  await new Promise(resolve=>setTimeout(resolve,0));
+  assert.equal(d.querySelector('#attempts').textContent,'0');
+  assert.equal(d.querySelectorAll('#results tr').length,0);
+  assert.equal(d.querySelector('#export').disabled,true);
+  assert.match(d.querySelector('#readiness-status').textContent,/secure HTTPS/);
+  dom.window.close();
+});

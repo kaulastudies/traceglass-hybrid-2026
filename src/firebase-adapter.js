@@ -1,6 +1,7 @@
 import { initializeApp } from 'firebase/app';
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check';
 import { getAI, getGenerativeModel, GoogleAIBackend, InferenceMode } from 'firebase/ai';
+import { DEVICE_CREATE_OPTIONS } from './device-readiness.js';
 import { OUTPUT_SCHEMA, OUTPUT_SCHEMA_VERSION } from './output-schema.js';
 import { assertMode } from './core.js';
 import { InferenceEvidenceError, extractResponseEvidence } from './inference-evidence.js';
@@ -31,7 +32,7 @@ export function createRunner(mode, consent, progress = () => {}) {
     initializeAppCheck(app,{provider:new ReCaptchaEnterpriseProvider(import.meta.env.VITE_RECAPTCHA_SITE_KEY),isTokenAutoRefreshEnabled:true});
     ai=getAI(app,{backend:new GoogleAIBackend()});
   }
-  const model=getGenerativeModel(ai,{mode:InferenceMode[mode],inCloudParams:{model:CLOUD_MODEL,generationConfig:{temperature:0,maxOutputTokens:256,responseMimeType:'application/json',responseSchema:OUTPUT_SCHEMA}},onDeviceParams:{promptOptions:{responseConstraint:OUTPUT_SCHEMA}}});
+  const model=getGenerativeModel(ai,{mode:InferenceMode[mode],inCloudParams:{model:CLOUD_MODEL,generationConfig:{temperature:0,maxOutputTokens:256,responseMimeType:'application/json',responseSchema:OUTPUT_SCHEMA}},onDeviceParams:{createOptions:DEVICE_CREATE_OPTIONS,promptOptions:{responseConstraint:OUTPUT_SCHEMA}}});
   const initialization=beginDeviceInitialization(model,mode,progress);
   let firstRun=true;
   return {

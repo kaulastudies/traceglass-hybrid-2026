@@ -14,7 +14,7 @@
 | First cloud batch | OBSERVED | Eight actual IN_CLOUD responses, eight INVALID_OUTPUT because responses used Markdown fences; retained in first-live-batch evidence |
 | Structured cloud batch | OBSERVED | Eight valid JSON responses, five exact-rubric PASS, three FAIL solely for extra citation IDs; all eight status/action pairs matched |
 | On-device initialization | BLOCKED | Local LanguageModel API unavailable (AI/api-not-enabled); generationStarted false, source UNKNOWN |
-| On-device generation | NOT VERIFIED | User must enable the official Chrome Prompt API flag and relaunch before retrying |
+| On-device generation | NOT VERIFIED | Still unavailable after the user enabled the flag and relaunched; browser/SDK diagnosis ongoing |
 | Source authenticity | LIMITED | SDK metadata and unsigned client records; no independent attestation |
 | Demo video | NOT RECORDED | Shot list prepared; genuine device run required before hybrid recording |
 | Devpost | DRAFT, NOT SUBMITTED | Final video, on-device evidence and final review remain |
@@ -35,3 +35,11 @@ Use Node 24, run npm ci, then npm run build and npm test with VITE configuration
 For the device model, follow [Firebase's hybrid web setup](https://firebase.google.com/docs/ai-logic/hybrid/web/get-started): enable chrome://flags/#prompt-api-for-gemini-nano-multimodal-input in local Chrome, relaunch, then run device-only. Hardware, storage and model availability may still block initialization; record any actual error. Do not replace a blocked device run with a fixture or cloud result.
 
 After a successful device batch, retain its full records, run a comparable cloud batch if needed, record the working application and complete the submission review. Final contest agreement acceptance requires the submitter's confirmation.
+
+## Device compatibility investigation
+
+The user enabled the flag and relaunched Chrome; the deployed app still failed before generation. Chrome's official Prompt API playground also reported the device unavailable. This does not by itself distinguish hardware, storage, policy or requested-modality restrictions.
+
+Firebase's Chrome adapter defaults to English text plus image inputs. TraceGlass only sends English text, so its createOptions now explicitly request English text input/output. A no-inference readiness control compares text-only availability with text-plus-image availability and distinguishes a missing API from an exposed API reporting unavailable. It does not claim to identify the underlying hardware/policy cause. Source: https://github.com/firebase/firebase-js-sdk/blob/main/packages/ai/src/methods/chrome-adapter.ts
+
+Compatibility changes and their new tests require CI and live browser validation; a successful device generation is still required.
