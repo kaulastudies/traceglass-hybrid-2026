@@ -19,9 +19,8 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - name: Inspect dependency advisories
-        continue-on-error: true
-        run: npm audit --json
+      - name: Check dependency advisories
+        run: npm audit --audit-level=high
       - name: Build isolated test bundle and run checks
         env:
           VITE_FIREBASE_API_KEY: ''
