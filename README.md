@@ -10,7 +10,7 @@ The [live workbench](https://kaulastudies.github.io/traceglass-hybrid-2026/) now
 
 Real cloud inference has been observed. With the shared JSON schema, all eight cases returned valid structured output and matching status/action pairs. Five passed the exact rubric; three included an extra evidence ID and failed the minimal-citation requirement. The earlier batch's Markdown-format failures are also retained. See [validation and raw evidence](VALIDATION.md).
 
-The configured build passes 30 automated checks and npm audit reports zero known vulnerabilities. On-device generation is still unverified: initialization reported that Chrome's local LanguageModel API was not enabled. The Chrome setup, real device run, demo video and final Devpost submission remain pending. Reference checks are never counted as AI results.
+The configured build passes 35 automated checks and npm audit reports zero known vulnerabilities. On-device generation is still unverified. After the user enabled the flag and relaunched Chrome, the live readiness check confirmed the API exists but Chrome reports both English text-only and text-plus-image models unavailable. Device requests now explicitly require only English text. Chrome's Broker State diagnostics, a real device run, demo video and final Devpost submission remain pending. Reference checks are never counted as AI results.
 
 ## Run
 

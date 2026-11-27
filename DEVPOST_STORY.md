@@ -22,7 +22,7 @@ The first cloud batch returned real model responses inside Markdown fences, whic
 
 The next cloud batch returned valid JSON for all eight cases. Every status and next-action pair matched the reference. Five responses passed the complete rubric; three cited an extra record and failed the strict minimal-evidence check. That is a citation-set mismatch, not evidence that the outcome was wrong. The raw records and the earlier failures are published in the repository.
 
-Thirty automated checks pass, and the latest dependency audit reports zero known vulnerabilities. App Check and live cloud inference are verified. On-device initialization currently reports that Chrome's LanguageModel API is not enabled, so successful device generation remains unverified. The demo video and final submission are still pending.
+Thirty-five automated checks pass, and the latest dependency audit reports zero known vulnerabilities. App Check and live cloud inference are verified. After enabling the Chrome flag and relaunching, a live readiness check confirms the LanguageModel API is exposed, but Chrome reports the model unavailable for both English text-only and text-plus-image input. We removed the SDK's unnecessary image requirement; the remaining device eligibility or provisioning cause is still unresolved. Successful device generation remains unverified. The demo video and final submission are still pending.
 
 ## What we learned
 
@@ -32,4 +32,4 @@ Eight selected controls help inspect these specific behaviors. They do not estab
 
 ## What's next
 
-Enable the required Chrome model setting, verify actual on-device generation, preserve a comparable device batch, and record the working hybrid demo before final submission.
+Resolve Chrome's model availability blocker, verify actual on-device generation, preserve a comparable device batch, and record the working hybrid demo before final submission.

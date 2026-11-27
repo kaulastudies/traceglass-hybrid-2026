@@ -1,0 +1,70 @@
+{
+  "recordType": "traceglass-observed-device-readiness",
+  "collectionMethod": "Copied from visible local Chrome app DOM after the user enabled the flag and relaunched. No inference or download was performed by the readiness check.",
+  "buildCommit": "688e4fafe8ee21850bd2b82cf7ab1c979eddebd1",
+  "readiness": {
+    "checkedAt": "2026-11-27T04:14:33.314Z",
+    "secureContext": true,
+    "apiPresent": true,
+    "requestedOptions": {
+      "expectedInputs": [
+        {
+          "type": "text",
+          "languages": [
+            "en"
+          ]
+        }
+      ],
+      "expectedOutputs": [
+        {
+          "type": "text",
+          "languages": [
+            "en"
+          ]
+        }
+      ]
+    },
+    "textAvailability": "unavailable",
+    "textAndImageAvailability": "unavailable",
+    "errors": []
+  },
+  "precedingDeviceAttempt": {
+    "batchId": "eb6f4676-7361-42c7-9c17-e337d24da72a",
+    "attemptId": "ac460293-9ca3-4f21-b10f-8eb313222117",
+    "caseId": "TG01",
+    "buildCommit": "e507c1cf87f67c56a1ae360d3672db334f825ab7",
+    "datasetVersion": "synthetic-support-v1",
+    "datasetDigest": "5e4e83511dc719a535e7d3fd0282679854f5dd1f67223f1f28d75c7cebfd7bc9",
+    "graderVersion": "exact-support-v1",
+    "promptVersion": "support-outcome-v2",
+    "promptDigest": "b1ec6a2717330a1fee7be6b3518a4dfe49ac48f747ca3349a8ab6cd98040b418",
+    "requestedMode": "ONLY_ON_DEVICE",
+    "cloudConsent": false,
+    "cloudModelAlias": "gemini-3.5-flash-lite",
+    "actualSource": "UNKNOWN",
+    "sourceVerified": false,
+    "modeContractSatisfied": false,
+    "generationStarted": false,
+    "createdAt": "2026-11-27T04:08:55.951Z",
+    "rawOutput": null,
+    "usage": null,
+    "outputSchemaVersion": "support-json-v1",
+    "initializationMs": 5.5,
+    "initializationStatus": "failed",
+    "initializationError": "AI: Local LanguageModel API not available in this environment. (AI/api-not-enabled)",
+    "generationMs": 0,
+    "providerResponse": null,
+    "errorCode": "DEVICE_INITIALIZATION_ERROR",
+    "verdict": "INFRA_ERROR",
+    "reasons": [
+      "AI: Local LanguageModel API not available in this environment. (AI/api-not-enabled)"
+    ],
+    "durationMs": 4
+  },
+  "interpretation": "API is exposed in a secure context; Chrome reports text-only and text-plus-image unavailable. Root cause is not yet identified. No successful device inference.",
+  "limitations": [
+    "Unsigned client-side observation.",
+    "Does not identify hardware, storage, download, enterprise policy or model provisioning cause.",
+    "No browser-internal state was accessed."
+  ]
+}
