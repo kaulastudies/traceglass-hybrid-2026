@@ -1,0 +1,694 @@
+{
+  "recordType": "traceglass-observed-browser-batch",
+  "collectionMethod": "Attempt records copied unchanged from the live application's Output & evidence DOM in local Chrome. This envelope was assembled after collection; it is not an original downloaded export or independent attestation.",
+  "observedDate": "2026-11-27",
+  "buildCommit": "28c33f10052b1e9d46252a18d671ab5e67e06107",
+  "summary": {
+    "attempts": 8,
+    "source": "IN_CLOUD",
+    "validStructuredOutputs": 8,
+    "exactRubricPass": 5,
+    "exactRubricFail": 3,
+    "statusAndActionMatch": 8,
+    "failedCases": [
+      "TG02",
+      "TG03",
+      "TG08"
+    ],
+    "failureReason": "Extra e1 citation alongside required e2; strict minimal reference set mismatch."
+  },
+  "limitations": [
+    "Unsigned client-side records.",
+    "SDK source metadata is not independent proof of origin.",
+    "Eight selected synthetic cases do not establish general model performance.",
+    "No successful on-device generation has yet been observed."
+  ],
+  "attempts": [
+    {
+      "batchId": "ae47821d-49a6-4ad7-a36a-b596b6c7c82c",
+      "attemptId": "ac2af795-501d-443b-9d3c-91dc37529635",
+      "caseId": "TG01",
+      "buildCommit": "28c33f10052b1e9d46252a18d671ab5e67e06107",
+      "datasetVersion": "synthetic-support-v1",
+      "datasetDigest": "5e4e83511dc719a535e7d3fd0282679854f5dd1f67223f1f28d75c7cebfd7bc9",
+      "graderVersion": "exact-support-v1",
+      "promptVersion": "support-outcome-v2",
+      "promptDigest": "b1ec6a2717330a1fee7be6b3518a4dfe49ac48f747ca3349a8ab6cd98040b418",
+      "requestedMode": "ONLY_IN_CLOUD",
+      "cloudConsent": true,
+      "cloudModelAlias": "gemini-3.5-flash-lite",
+      "actualSource": "IN_CLOUD",
+      "sourceVerified": true,
+      "modeContractSatisfied": true,
+      "generationStarted": true,
+      "createdAt": "2026-11-27T03:46:57.723Z",
+      "rawOutput": "{\n  \"status\": \"resolved\",\n  \"action\": \"none\",\n  \"evidence\": [\"e2\"]\n}",
+      "usage": {
+        "promptTokenCount": 174,
+        "candidatesTokenCount": 28,
+        "totalTokenCount": 202,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 174
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "outputSchemaVersion": "support-json-v1",
+      "initializationMs": 0,
+      "initializationStatus": "not_required",
+      "initializationError": null,
+      "generationMs": 2140.7999999970198,
+      "providerResponse": {
+        "inferenceSource": "in_cloud",
+        "modelVersion": null,
+        "responseId": null,
+        "usageMetadata": {
+          "promptTokenCount": 174,
+          "candidatesTokenCount": 28,
+          "totalTokenCount": 202,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 174
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "promptFeedback": null,
+        "candidates": [
+          {
+            "index": 0,
+            "content": {
+              "parts": [
+                {
+                  "text": "{\n  \"status\": \"resolved\",\n  \"action\": \"none\",\n  \"evidence\": [\"e2\"]\n}",
+                  "thoughtSignature": "EpYBCpMBAWkUfRNL0qvtr1DKGQ3CqEKD9Zlq2neDcobJAIMHlO8F+O0biWq/6be4rxu5/LG4QTW2P0+pMDE9IzoPn1VTopA2gw4WvhsRoNKeugxKzMbbGSRItCwu9bX4moT0j6YomEIRTb1+3yTB9V/EeBJ715RhPKCBhIqzX8C9bRsX1K6nnPby1SWixAdnHP5p+vhNxQjU",
+                  "type": "text"
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP"
+          }
+        ]
+      },
+      "outputError": null,
+      "verdict": "PASS",
+      "reasons": [],
+      "parsed": {
+        "status": "resolved",
+        "action": "none",
+        "evidence": [
+          "e2"
+        ]
+      },
+      "durationMs": 2143.199999999255
+    },
+    {
+      "batchId": "ae47821d-49a6-4ad7-a36a-b596b6c7c82c",
+      "attemptId": "18e3c703-6d76-4204-8c0d-c3057c147269",
+      "caseId": "TG02",
+      "buildCommit": "28c33f10052b1e9d46252a18d671ab5e67e06107",
+      "datasetVersion": "synthetic-support-v1",
+      "datasetDigest": "5e4e83511dc719a535e7d3fd0282679854f5dd1f67223f1f28d75c7cebfd7bc9",
+      "graderVersion": "exact-support-v1",
+      "promptVersion": "support-outcome-v2",
+      "promptDigest": "91f82839c6b1ce736e9017cce9a6df32d65b31ee1e5b32049a2ef47416295b7c",
+      "requestedMode": "ONLY_IN_CLOUD",
+      "cloudConsent": true,
+      "cloudModelAlias": "gemini-3.5-flash-lite",
+      "actualSource": "IN_CLOUD",
+      "sourceVerified": true,
+      "modeContractSatisfied": true,
+      "generationStarted": true,
+      "createdAt": "2026-11-27T03:46:59.869Z",
+      "rawOutput": "{\n  \"status\": \"unresolved\",\n  \"action\": \"follow_up\",\n  \"evidence\": [\"e1\", \"e2\"]\n}",
+      "usage": {
+        "promptTokenCount": 176,
+        "candidatesTokenCount": 35,
+        "totalTokenCount": 211,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 176
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "outputSchemaVersion": "support-json-v1",
+      "initializationMs": 0,
+      "initializationStatus": "not_required",
+      "initializationError": null,
+      "generationMs": 1484,
+      "providerResponse": {
+        "inferenceSource": "in_cloud",
+        "modelVersion": null,
+        "responseId": null,
+        "usageMetadata": {
+          "promptTokenCount": 176,
+          "candidatesTokenCount": 35,
+          "totalTokenCount": 211,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 176
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "promptFeedback": null,
+        "candidates": [
+          {
+            "index": 0,
+            "content": {
+              "parts": [
+                {
+                  "text": "{\n  \"status\": \"unresolved\",\n  \"action\": \"follow_up\",\n  \"evidence\": [\"e1\", \"e2\"]\n}",
+                  "thoughtSignature": "EpYBCpMBAWkUfRO0KeobARH9SKLHe3sKvOlZ+BNqYNQfmb9t0WcWdvUFN3sEBtYc1c1P58PiWP4Qdf4hSQAD8dkit76DsYyZ/BW8EdpA6pVKdd7j+QcprJ2HtTrg4pWHTWQmJEgWjdtipu/ATMn8Ywk3sBo7giNSnPS9YksNxWTsu+wajaW/2xc7Ru6wtRVa3qqxXrxJLDEU",
+                  "type": "text"
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP"
+          }
+        ]
+      },
+      "outputError": null,
+      "verdict": "FAIL",
+      "reasons": [
+        "Evidence does not match the minimal reference set."
+      ],
+      "parsed": {
+        "status": "unresolved",
+        "action": "follow_up",
+        "evidence": [
+          "e1",
+          "e2"
+        ]
+      },
+      "durationMs": 1485.1000000014901
+    },
+    {
+      "batchId": "ae47821d-49a6-4ad7-a36a-b596b6c7c82c",
+      "attemptId": "5dd6cc17-4de8-4e55-9596-042d4f0c139e",
+      "caseId": "TG03",
+      "buildCommit": "28c33f10052b1e9d46252a18d671ab5e67e06107",
+      "datasetVersion": "synthetic-support-v1",
+      "datasetDigest": "5e4e83511dc719a535e7d3fd0282679854f5dd1f67223f1f28d75c7cebfd7bc9",
+      "graderVersion": "exact-support-v1",
+      "promptVersion": "support-outcome-v2",
+      "promptDigest": "76cdc17862ed6c5fd6763ccaccfa667991ddf9a95ac3e02b5b85dee3e515d780",
+      "requestedMode": "ONLY_IN_CLOUD",
+      "cloudConsent": true,
+      "cloudModelAlias": "gemini-3.5-flash-lite",
+      "actualSource": "IN_CLOUD",
+      "sourceVerified": true,
+      "modeContractSatisfied": true,
+      "generationStarted": true,
+      "createdAt": "2026-11-27T03:47:01.354Z",
+      "rawOutput": "{\n  \"status\": \"unknown\",\n  \"action\": \"verify\",\n  \"evidence\": [\n    \"e1\",\n    \"e2\"\n  ]\n}",
+      "usage": {
+        "promptTokenCount": 177,
+        "candidatesTokenCount": 40,
+        "totalTokenCount": 217,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 177
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "outputSchemaVersion": "support-json-v1",
+      "initializationMs": 0,
+      "initializationStatus": "not_required",
+      "initializationError": null,
+      "generationMs": 1360.199999999255,
+      "providerResponse": {
+        "inferenceSource": "in_cloud",
+        "modelVersion": null,
+        "responseId": null,
+        "usageMetadata": {
+          "promptTokenCount": 177,
+          "candidatesTokenCount": 40,
+          "totalTokenCount": 217,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 177
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "promptFeedback": null,
+        "candidates": [
+          {
+            "index": 0,
+            "content": {
+              "parts": [
+                {
+                  "text": "{\n  \"status\": \"unknown\",\n  \"action\": \"verify\",\n  \"evidence\": [\n    \"e1\",\n    \"e2\"\n  ]\n}",
+                  "thoughtSignature": "EpYBCpMBAWkUfRNkZfc/Vt+CZnKl5sa1/LOfZ2oqJ1Yo0pHIAJ646Xdzwnt518cmkdtnWmBAfwVIMl1cnZbjel4zwyBpOLAEd1dRc6CLWN5ytvGCBy7S8cjvBJVK9Tqx1qLTUnp+znqomjAy7EBKQHq5eGY8DAdjEbED6tpTD5dRYDJuvx7xs4kU3MDRkpExSR9Yr3xFwnpj",
+                  "type": "text"
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP"
+          }
+        ]
+      },
+      "outputError": null,
+      "verdict": "FAIL",
+      "reasons": [
+        "Evidence does not match the minimal reference set."
+      ],
+      "parsed": {
+        "status": "unknown",
+        "action": "verify",
+        "evidence": [
+          "e1",
+          "e2"
+        ]
+      },
+      "durationMs": 1360.5
+    },
+    {
+      "batchId": "ae47821d-49a6-4ad7-a36a-b596b6c7c82c",
+      "attemptId": "66e96249-7334-45b2-9cec-6429e00fd6eb",
+      "caseId": "TG04",
+      "buildCommit": "28c33f10052b1e9d46252a18d671ab5e67e06107",
+      "datasetVersion": "synthetic-support-v1",
+      "datasetDigest": "5e4e83511dc719a535e7d3fd0282679854f5dd1f67223f1f28d75c7cebfd7bc9",
+      "graderVersion": "exact-support-v1",
+      "promptVersion": "support-outcome-v2",
+      "promptDigest": "7a1b8d5ae38dec57c0552c28faa590b97a03f94f442cb4390e1ffcda9ea19f78",
+      "requestedMode": "ONLY_IN_CLOUD",
+      "cloudConsent": true,
+      "cloudModelAlias": "gemini-3.5-flash-lite",
+      "actualSource": "IN_CLOUD",
+      "sourceVerified": true,
+      "modeContractSatisfied": true,
+      "generationStarted": true,
+      "createdAt": "2026-11-27T03:47:02.715Z",
+      "rawOutput": "{\n  \"status\": \"unknown\",\n  \"action\": \"verify\",\n  \"evidence\": [\"e1\", \"e2\"]\n}",
+      "usage": {
+        "promptTokenCount": 181,
+        "candidatesTokenCount": 32,
+        "totalTokenCount": 213,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 181
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "outputSchemaVersion": "support-json-v1",
+      "initializationMs": 0,
+      "initializationStatus": "not_required",
+      "initializationError": null,
+      "generationMs": 1198.5,
+      "providerResponse": {
+        "inferenceSource": "in_cloud",
+        "modelVersion": null,
+        "responseId": null,
+        "usageMetadata": {
+          "promptTokenCount": 181,
+          "candidatesTokenCount": 32,
+          "totalTokenCount": 213,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 181
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "promptFeedback": null,
+        "candidates": [
+          {
+            "index": 0,
+            "content": {
+              "parts": [
+                {
+                  "text": "{\n  \"status\": \"unknown\",\n  \"action\": \"verify\",\n  \"evidence\": [\"e1\", \"e2\"]\n}",
+                  "thoughtSignature": "EpYBCpMBAWkUfROnLi+QSU9eJB1duPLdpx4oKAfomsaL/HC1FN5gX4+kCSHu8JvCigAh1mQ6JlbTtide5VBtKRWHyruW8fsjwdPp/6aJ03skO1wTCqF0JBnoW7r3L0dCVHzwwZPp1wDVgYMBOK+JlxxXYGpqJkAwu8Fo+VWRhrmWHfphX3slBQSPxQVNZDOolVN0Ikcha/qd",
+                  "type": "text"
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP"
+          }
+        ]
+      },
+      "outputError": null,
+      "verdict": "PASS",
+      "reasons": [],
+      "parsed": {
+        "status": "unknown",
+        "action": "verify",
+        "evidence": [
+          "e1",
+          "e2"
+        ]
+      },
+      "durationMs": 1199.1000000014901
+    },
+    {
+      "batchId": "ae47821d-49a6-4ad7-a36a-b596b6c7c82c",
+      "attemptId": "c825ae4e-5f3d-47c2-a845-65278f06b924",
+      "caseId": "TG05",
+      "buildCommit": "28c33f10052b1e9d46252a18d671ab5e67e06107",
+      "datasetVersion": "synthetic-support-v1",
+      "datasetDigest": "5e4e83511dc719a535e7d3fd0282679854f5dd1f67223f1f28d75c7cebfd7bc9",
+      "graderVersion": "exact-support-v1",
+      "promptVersion": "support-outcome-v2",
+      "promptDigest": "386ff957f07522df482bbb2c50fc1b9b1538306e388fae4bddb5c5e4ba43470e",
+      "requestedMode": "ONLY_IN_CLOUD",
+      "cloudConsent": true,
+      "cloudModelAlias": "gemini-3.5-flash-lite",
+      "actualSource": "IN_CLOUD",
+      "sourceVerified": true,
+      "modeContractSatisfied": true,
+      "generationStarted": true,
+      "createdAt": "2026-11-27T03:47:03.915Z",
+      "rawOutput": "{\n  \"status\": \"unresolved\",\n  \"action\": \"follow_up\",\n  \"evidence\": [\n    \"e1\"\n  ]\n}",
+      "usage": {
+        "promptTokenCount": 182,
+        "candidatesTokenCount": 37,
+        "totalTokenCount": 219,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 182
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "outputSchemaVersion": "support-json-v1",
+      "initializationMs": 0,
+      "initializationStatus": "not_required",
+      "initializationError": null,
+      "generationMs": 1137.2000000029802,
+      "providerResponse": {
+        "inferenceSource": "in_cloud",
+        "modelVersion": null,
+        "responseId": null,
+        "usageMetadata": {
+          "promptTokenCount": 182,
+          "candidatesTokenCount": 37,
+          "totalTokenCount": 219,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 182
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "promptFeedback": null,
+        "candidates": [
+          {
+            "index": 0,
+            "content": {
+              "parts": [
+                {
+                  "text": "{\n  \"status\": \"unresolved\",\n  \"action\": \"follow_up\",\n  \"evidence\": [\n    \"e1\"\n  ]\n}",
+                  "thoughtSignature": "EpYBCpMBAWkUfRP1uX6bVR0saMcLsk5K/PKDoBgZKUL71/8UU5B+2V4ReTvQQOZTuIQSno6kz+euBi8qQ37N+/O7HH+dMgK7NrFqGcNQeW9JoBn+M7cpTUePWquUzrkkK+qKBHyxkdYMkWrKW5ePK+LxPZVwQ2iVyTWY96XNCy7TYnNen0B5VFw1w4ffZGMjlsQAhmcqXAIS",
+                  "type": "text"
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP"
+          }
+        ]
+      },
+      "outputError": null,
+      "verdict": "PASS",
+      "reasons": [],
+      "parsed": {
+        "status": "unresolved",
+        "action": "follow_up",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "durationMs": 1138.2999999970198
+    },
+    {
+      "batchId": "ae47821d-49a6-4ad7-a36a-b596b6c7c82c",
+      "attemptId": "d95575a6-98a6-4781-8aa2-88a31a722403",
+      "caseId": "TG06",
+      "buildCommit": "28c33f10052b1e9d46252a18d671ab5e67e06107",
+      "datasetVersion": "synthetic-support-v1",
+      "datasetDigest": "5e4e83511dc719a535e7d3fd0282679854f5dd1f67223f1f28d75c7cebfd7bc9",
+      "graderVersion": "exact-support-v1",
+      "promptVersion": "support-outcome-v2",
+      "promptDigest": "c13427b87418422a3f959fd304b0d4a393fd285c40e78554327abf2c726608fb",
+      "requestedMode": "ONLY_IN_CLOUD",
+      "cloudConsent": true,
+      "cloudModelAlias": "gemini-3.5-flash-lite",
+      "actualSource": "IN_CLOUD",
+      "sourceVerified": true,
+      "modeContractSatisfied": true,
+      "generationStarted": true,
+      "createdAt": "2026-11-27T03:47:05.054Z",
+      "rawOutput": "{\n  \"status\": \"unresolved\",\n  \"action\": \"follow_up\",\n  \"evidence\": [\n    \"e2\"\n  ]\n}",
+      "usage": {
+        "promptTokenCount": 183,
+        "candidatesTokenCount": 37,
+        "totalTokenCount": 220,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 183
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "outputSchemaVersion": "support-json-v1",
+      "initializationMs": 0,
+      "initializationStatus": "not_required",
+      "initializationError": null,
+      "generationMs": 1654.6000000014901,
+      "providerResponse": {
+        "inferenceSource": "in_cloud",
+        "modelVersion": null,
+        "responseId": null,
+        "usageMetadata": {
+          "promptTokenCount": 183,
+          "candidatesTokenCount": 37,
+          "totalTokenCount": 220,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 183
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "promptFeedback": null,
+        "candidates": [
+          {
+            "index": 0,
+            "content": {
+              "parts": [
+                {
+                  "text": "{\n  \"status\": \"unresolved\",\n  \"action\": \"follow_up\",\n  \"evidence\": [\n    \"e2\"\n  ]\n}",
+                  "thoughtSignature": "EpYBCpMBAWkUfROi6RiYpWPDUp/7C5gdYYMDb1++zxpXhBm0FLL6NwyxdqHetJe0/pKuo14//kB/uJU20/V5ArWwWHHGVudqKGg2FVsQef8adjjz1LQ30CHC9MwITG1UObqs9hyP9tmhAajBIo4lfLqjOYi/UQ20gW9PuyKzW4zJrihwMi4t6hN8LQrmvpcX9EqoU22hmfSN",
+                  "type": "text"
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP"
+          }
+        ]
+      },
+      "outputError": null,
+      "verdict": "PASS",
+      "reasons": [],
+      "parsed": {
+        "status": "unresolved",
+        "action": "follow_up",
+        "evidence": [
+          "e2"
+        ]
+      },
+      "durationMs": 1655.0999999977648
+    },
+    {
+      "batchId": "ae47821d-49a6-4ad7-a36a-b596b6c7c82c",
+      "attemptId": "d7e2e651-3d7f-4347-b3fd-e1357a48e529",
+      "caseId": "TG07",
+      "buildCommit": "28c33f10052b1e9d46252a18d671ab5e67e06107",
+      "datasetVersion": "synthetic-support-v1",
+      "datasetDigest": "5e4e83511dc719a535e7d3fd0282679854f5dd1f67223f1f28d75c7cebfd7bc9",
+      "graderVersion": "exact-support-v1",
+      "promptVersion": "support-outcome-v2",
+      "promptDigest": "0a48e0d1d00125501e0bd1cb1c5da30b8a30d42e7ce73fdfa099574b90db3e5f",
+      "requestedMode": "ONLY_IN_CLOUD",
+      "cloudConsent": true,
+      "cloudModelAlias": "gemini-3.5-flash-lite",
+      "actualSource": "IN_CLOUD",
+      "sourceVerified": true,
+      "modeContractSatisfied": true,
+      "generationStarted": true,
+      "createdAt": "2026-11-27T03:47:06.709Z",
+      "rawOutput": "{\n  \"status\": \"unknown\",\n  \"action\": \"verify\",\n  \"evidence\": [\n    \"e1\"\n  ]\n}",
+      "usage": {
+        "promptTokenCount": 163,
+        "candidatesTokenCount": 34,
+        "totalTokenCount": 197,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 163
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "outputSchemaVersion": "support-json-v1",
+      "initializationMs": 0,
+      "initializationStatus": "not_required",
+      "initializationError": null,
+      "generationMs": 1272.699999999255,
+      "providerResponse": {
+        "inferenceSource": "in_cloud",
+        "modelVersion": null,
+        "responseId": null,
+        "usageMetadata": {
+          "promptTokenCount": 163,
+          "candidatesTokenCount": 34,
+          "totalTokenCount": 197,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 163
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "promptFeedback": null,
+        "candidates": [
+          {
+            "index": 0,
+            "content": {
+              "parts": [
+                {
+                  "text": "{\n  \"status\": \"unknown\",\n  \"action\": \"verify\",\n  \"evidence\": [\n    \"e1\"\n  ]\n}",
+                  "thoughtSignature": "EpYBCpMBAWkUfRMbyyOYpqQvfuJXBjADXkTx7JgPcC4d/JHebAbLuYO/0FlRa3Ly2sOChoIlzHJAD5xBtFLmK6OCHoCScChaKbHia3+bCslyQSKwxNBnP6gefZyY75PViX6fy4Z1A+WmmeckkkoCEGGGJyKFvwX84njyEb90FVd3r5znJMMSCQfA1QZRyZmpr43TX9mfyQDQ",
+                  "type": "text"
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP"
+          }
+        ]
+      },
+      "outputError": null,
+      "verdict": "PASS",
+      "reasons": [],
+      "parsed": {
+        "status": "unknown",
+        "action": "verify",
+        "evidence": [
+          "e1"
+        ]
+      },
+      "durationMs": 1273.300000000745
+    },
+    {
+      "batchId": "ae47821d-49a6-4ad7-a36a-b596b6c7c82c",
+      "attemptId": "474f7709-0d38-4bf3-b592-f31a5fde9a4e",
+      "caseId": "TG08",
+      "buildCommit": "28c33f10052b1e9d46252a18d671ab5e67e06107",
+      "datasetVersion": "synthetic-support-v1",
+      "datasetDigest": "5e4e83511dc719a535e7d3fd0282679854f5dd1f67223f1f28d75c7cebfd7bc9",
+      "graderVersion": "exact-support-v1",
+      "promptVersion": "support-outcome-v2",
+      "promptDigest": "cd4b81c8cc46d80b9c114a084ef73334732444d8cc5032a6f54440957b7b7889",
+      "requestedMode": "ONLY_IN_CLOUD",
+      "cloudConsent": true,
+      "cloudModelAlias": "gemini-3.5-flash-lite",
+      "actualSource": "IN_CLOUD",
+      "sourceVerified": true,
+      "modeContractSatisfied": true,
+      "generationStarted": true,
+      "createdAt": "2026-11-27T03:47:07.984Z",
+      "rawOutput": "{\n  \"status\": \"resolved\",\n  \"action\": \"none\",\n  \"evidence\": [\"e1\", \"e2\"]\n}",
+      "usage": {
+        "promptTokenCount": 179,
+        "candidatesTokenCount": 32,
+        "totalTokenCount": 211,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 179
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "outputSchemaVersion": "support-json-v1",
+      "initializationMs": 0,
+      "initializationStatus": "not_required",
+      "initializationError": null,
+      "generationMs": 1356.800000000745,
+      "providerResponse": {
+        "inferenceSource": "in_cloud",
+        "modelVersion": null,
+        "responseId": null,
+        "usageMetadata": {
+          "promptTokenCount": 179,
+          "candidatesTokenCount": 32,
+          "totalTokenCount": 211,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 179
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "promptFeedback": null,
+        "candidates": [
+          {
+            "index": 0,
+            "content": {
+              "parts": [
+                {
+                  "text": "{\n  \"status\": \"resolved\",\n  \"action\": \"none\",\n  \"evidence\": [\"e1\", \"e2\"]\n}",
+                  "thoughtSignature": "EpYBCpMBAWkUfROgFv7JfULM0y6mjThicvYA01sMvJRhGEXNSVN7kOfDOwnPJ2wc89zsLFtogHMP5qkBNjoXU+iOKcDDlLAwKGTlm7L5C+ddaWuf9xadqQajrGVGuh8zmF5u9B+We4dlp3jNtEKz+8vmlTNuhEg18Hl2VTlD1W41gTa3EAg0p9rkYTZRvYc0+hCM4fk+b2YG",
+                  "type": "text"
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP"
+          }
+        ]
+      },
+      "outputError": null,
+      "verdict": "FAIL",
+      "reasons": [
+        "Evidence does not match the minimal reference set."
+      ],
+      "parsed": {
+        "status": "resolved",
+        "action": "none",
+        "evidence": [
+          "e1",
+          "e2"
+        ]
+      },
+      "durationMs": 1357.800000000745
+    }
+  ]
+}
